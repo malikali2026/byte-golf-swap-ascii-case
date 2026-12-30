@@ -1,9 +1,2 @@
-const fs = require('fs')
-const name = fs.readdirSync('/input')[0]
-const input = fs.readFileSync('/input/' + name)
-const output = Buffer.alloc(input.length)
-for (let index = 0; index < input.length; index++) {
-  const byte = input[index]
-  output[index] = byte >= 65 && byte <= 90 ? byte + 32 : byte >= 97 && byte <= 122 ? byte - 32 : byte
-}
-fs.writeFileSync('/output/' + name.slice(0, -2) + 'out', output)
+const f=require('fs'),n=f.readdirSync('/input')[0]
+f.writeFileSync('/output/'+n.slice(0,-2)+'out',f.readFileSync('/input/'+n).map(c=>(c|32)>96&(c|32)<123?c^32:c))
